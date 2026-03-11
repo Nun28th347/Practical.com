@@ -89,7 +89,7 @@ h1, h2, h3, h4, h5, h6, .bg-text {
 .bg-text-wrapper.shrink .bg-text {
     font-size: 32px; 
     letter-spacing: 2px;
-    margin-top: 20px; 
+    margin-top: 20px;  
 }
 
 /* =========================================
@@ -588,7 +588,7 @@ main {
 }
 
 /* =========================================
-   Scrolling Ticker (60px + Infinite Loop)
+   Scrolling Ticker
 ========================================= */
 .scrolling-ticker {
     width: 100%;
@@ -1175,14 +1175,6 @@ input[type="checkbox"] {
     margin-left: 30px;
 }
 
-.back-to-top:hover {
-    color: #7a7a7a;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
 /* =========================================
    Responsive Design 
 ========================================= */
@@ -1216,7 +1208,7 @@ html {
 
     /*  TH-THB */
     .lang-dropdown:hover .lang-menu {
-        display: none !important;
+        display: none;
     }
 
     .lang-btn {
@@ -1249,7 +1241,6 @@ html {
     /* Background Text */
     .bg-text-wrapper:not(.shrink) { top: 6%; }
     .bg-text-wrapper:not(.shrink) .bg-text {
-        top: -50%;
         font-size: 16vw; 
         font-weight: 900;
         transform: scale(1.1); 
@@ -1269,6 +1260,15 @@ html {
         width: 100%; 
         height: auto; 
         padding: 0 20px;
+    }
+
+    .bg-text-wrapper .bg-text,
+    .bg-text-wrapper.shrink .bg-text {
+        font-size: 16vw !important; 
+        font-weight: 900 !important;
+        letter-spacing: -1px !important; 
+        margin-top: 0 !important; 
+        transform: translateY(-15%) !important; 
     }
 
     /* =========================================
@@ -1633,12 +1633,9 @@ html {
         pointer-events: none; 
         display: inline-block;
         transition: color 0.3s ease;
-    }
-
-    .back-to-top {
         pointer-events: auto; 
     }
-    
+
     .back-to-top:active,
     .back-to-top:focus {
         pointer-events: none; 
@@ -1650,6 +1647,63 @@ html {
 
     .back-to-top:hover {
         color: #7f7f7f; 
+    }
+
+
+    /* --- Mobile Menu Overlay --- */
+    /* รายการเมนูกลางจอ */
+    .mobile-nav-links {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .mobile-editorial-group.active .mobile-editorial-btn {
+        font-weight: 700;
+        font-size: 24px; /* ขยายใหญ่ตามภาพ Sub Menu */
+    }
+    .mobile-editorial-group.active .mobile-submenu {
+        display: flex; 
+    }
+
+    .mobile-submenu {
+        display: none; /* ซ่อนตอนแรก */
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 0;
+    }
+
+    .mobile-submenu a {
+        font-size: 13px;
+        color: #333;
+    }
+
+    /* โลโก้ใหญ่ด้านล่าง (PLAIMANAS) */
+    .mobile-menu-footer {
+        width: 100%;
+        padding: 0;
+        margin-top: auto; 
+        overflow: hidden;
+    }
+
+    .mobile-logo {
+        font-family: 'Hanken Grotesk', sans-serif;
+        width: 100%;
+        font-weight: 700;
+        font-size: 18vw; 
+        top: 100%;
+        line-height: 0.8; 
+        letter-spacing: -0.05em; 
+        text-align: center;
+        display: block;
+        white-space: nowrap; 
+        transform: scaleX(1.1);
+        transform-origin: center;
+        margin: 0;
     }
 }
 
@@ -1668,7 +1722,7 @@ html {
     padding: 0;
 }
 
-/* เมื่อเมนูเปิด (ใช้ JS ช่วย) */
+
 .mobile-menu-overlay.active {
     display: flex;
 }
@@ -1686,16 +1740,6 @@ html {
     font-size: 24px;
 }
 
-/* รายการเมนูกลางจอ (ตามภาพเป๊ะ) */
-.mobile-nav-links {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-}
-
 .mobile-nav-links a, .mobile-editorial-btn {
     font-family: 'Inter', sans-serif;
     font-size: 16px;
@@ -1707,61 +1751,15 @@ html {
     border: none;
 }
 
-/* 💥 EDITORIAL ตอนกางออก (Sub Menu) 💥 */
 .mobile-editorial-btn {
     cursor: pointer;
     font-size: 16px;
     transition: font-weight 0.3s;
 }
 
-.mobile-editorial-group.active .mobile-editorial-btn {
-    font-weight: 700;
-    font-size: 24px; /* ขยายใหญ่ตามภาพ Sub Menu */
-}
 
-.mobile-submenu {
-    display: none; /* ซ่อนตอนแรก */
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    padding: 20px 0;
-}
 
-.mobile-editorial-group.active .mobile-submenu {
-    display: flex; /* กางออกเมื่อคลิก */
-}
 
-.mobile-submenu a {
-    font-size: 13px; /* ตัวลูกเล็กกว่าตามสเปค */
-    color: #333;
-}
 
-/* โลโก้ใหญ่ด้านล่าง (PLAIMANAS) */
-.mobile-menu-footer {
-    width: 100%;
-    padding: 0; /* 💥 สำคัญ: ต้องลบ padding ออกเพื่อให้ตัวหนังสือชิดขอบจอ */
-    margin-top: auto; /* ดันโลโก้ไปไว้ล่างสุดของเมนู */
-    overflow: hidden; /* ป้องกันตัวหนังสือแลบออกข้างถ้าจอเล็กจัด */
-}
 
-.mobile-logo {
-    font-family: 'Hanken Grotesk', sans-serif;
-    width: 100%;
-    font-weight: 700;
-    
-    /* 💥 เทคนิคขึงให้สุดซ้ายขวา 💥 */
-    font-size: 18vw; /* ปรับขนาดให้ใหญ่จนเกือบเต็ม (ลองจูนระหว่าง 19-20vw) */
-    line-height: 0.8; /* ลดความสูงบรรทัดให้ตัวหนังสือดูเบียดขอบล่างพอดี */
-    letter-spacing: -0.05em; /* บีบตัวอักษรให้ชิดกันเพื่อให้ใส่ตัวใหญ่ได้มากขึ้น */
-    
-    text-align: center;
-    display: block;
-    white-space: nowrap; /* ห้ามขึ้นบรรทัดใหม่ */
-    
-    /* ปรับตำแหน่งให้สมดุล */
-    transform: scaleX(1.1); /* 💥 ยืดตัวหนังสือออกทางข้างเล็กน้อยเพื่อให้ชนขอบพอดี */
-    transform-origin: center;
-    
-    margin: 0;
-    padding-bottom: 20px; /* ระยะห่างจากขอบล่างของมือถือ */
-}
+
